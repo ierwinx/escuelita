@@ -11,38 +11,8 @@
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <main class="container mt-4">
-        <div class="border rounded-3 overflow-auto">
-            <table class="table table-striped mb-0">
-                <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Apellidos</th>
-                        <th scope="col">Fecha de Nacimiento</th>
-                        <th scope="col">Matricula</th>
-                        <th scope="col">Grado</th>
-                        <th scope="col">Grupo</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="alumno : ${alumnos}">
-                        <td th:text="${alumno.id}">ID</td>
-                        <td th:text="${alumno.nombre}">Nombre</td>
-                        <td th:text="${alumno.apellidos}">Apellidos</td>
-                        <td th:text="${alumno.fechaNacimiento}">Fecha de Nacimiento</td>
-                        <td th:text="${alumno.matricula}">Matricula</td>
-                        <td th:text="${alumno.grado}">Grado</td>
-                        <td th:text="${alumno.grupo}">Grupo</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
 
-        <ul th:each="alumno : ${grupos}">
-            <li th:text="${alumno.nombre}">Nombre</li>
-        </ul>
-
-        <h3 th:text="${contador}">contador</h3>
+        
 
     </main>
 

@@ -2,9 +2,12 @@ package com.ierwinx.misbds.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.ierwinx.misbds.entities.Alumno;
+import com.ierwinx.misbds.models.AlumnoModel;
 import com.ierwinx.misbds.repositories.AlumnoRepository;
 
 @Service
@@ -14,6 +17,11 @@ public class AlumnoService {
 
     public AlumnoService(AlumnoRepository alumnoRepository) {
         this.alumnoRepository = alumnoRepository;
+    }
+
+    public Page<Alumno> getAllAlumnosPaginado(Pageable paginacion) {
+        //return alumnoRepository.findAll(PageRequest.of(pagina, 10));
+        return alumnoRepository.findAll(paginacion);
     }
 
     public List<Alumno> getAllAlumnos() {
@@ -26,6 +34,11 @@ public class AlumnoService {
 
     public int contadorAlumnos() {
         return alumnoRepository.contarAlumnosporgrupo();
+    }
+
+    public Alumno guardar(AlumnoModel alumno) {
+        Alumno alumno2 = new Alumno(alumno.nombre(), alumno.apellidos(), alumno.fechaNacimiento(), alumno.matricula(), alumno.grado(), alumno.grupo());
+        return alumnoRepository.save(alumno2);
     }
 
 }

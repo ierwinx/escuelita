@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumnos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main class="container mt-4">
+        <div class="border rounded-3 overflow-auto">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Apellidos</th>
+                        <th scope="col">Fecha de Nacimiento</th>
+                        <th scope="col">Matricula</th>
+                        <th scope="col">Grado</th>
+                        <th scope="col">Grupo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="alumno : ${alumnos}">
+                        <td th:text="${alumno.id}">ID</td>
+                        <td th:text="${alumno.nombre}">Nombre</td>
+                        <td th:text="${alumno.apellidos}">Apellidos</td>
+                        <td th:text="${alumno.fechaNacimiento}">Fecha de Nacimiento</td>
+                        <td th:text="${alumno.matricula}">Matricula</td>
+                        <td th:text="${alumno.grado}">Grado</td>
+                        <td th:text="${alumno.grupo}">Grupo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+
+        
+        <nav class="d-flex justify-content-center mt-4" aria-label="Paginación">
+
+            <ul class="pagination center">
+
+                <!-- Anterior -->
+                <li class="page-item"
+                    th:classappend="${alumnos.first} ? 'disabled'">
+
+                    <a class="page-link"
+                    th:href="@{/alumnos/(page=${alumnos.number - 1})}">
+                        Anterior
+                    </a>
+
+                </li>
+
+                <!-- Números de página -->
+                <li class="page-item"
+                    th:each="pagina : ${#numbers.sequence(0, alumnos.totalPages - 1)}"
+                    th:classappend="${pagina == alumnos.number} ? 'active'">
+
+                    <a class="page-link"
+                    th:href="@{/alumnos/(page=${pagina})}"
+                    th:text="${pagina + 1}">
+                    </a>
+
+                </li>
+
+                <!-- Siguiente -->
+                <li class="page-item"
+                    th:classappend="${alumnos.last} ? 'disabled'">
+                    <a class="page-link"
+                    th:href="@{/alumnos/(page=${alumnos.number + 1})}">
+                        Siguiente
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>

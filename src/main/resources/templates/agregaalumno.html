@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumnos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <h3>Agregar Alumno</h3>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+
+        <form th:action="@{/alumnos/agregar}"
+            th:object="${alumno}"
+            method="post">
+
+            <div class="row">
+
+                <!-- Nombre -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="nombre">Nombre</label>
+                    <input type="text"
+                        class="form-control"
+                        th:field="*{nombre}"
+                        th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'"
+                        placeholder="Nombre">
+
+                    <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                </div>
+
+                <!-- Apellidos -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="apellidos">Apellidos</label>
+                    <input type="text"
+                        class="form-control"
+                        th:field="*{apellidos}"
+                        th:classappend="${#fields.hasErrors('apellidos')} ? 'is-invalid'"
+                        placeholder="Apellidos">
+
+                    <div class="invalid-feedback" th:errors="*{apellidos}"></div>
+                </div>
+
+                <!-- Fecha de nacimiento -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date"
+                        class="form-control"
+                        th:field="*{fechaNacimiento}"
+                        th:classappend="${#fields.hasErrors('fechaNacimiento')} ? 'is-invalid'">
+
+                    <div class="invalid-feedback" th:errors="*{fechaNacimiento}"></div>
+                </div>
+
+                <!-- Matrícula -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="matricula">Matrícula</label>
+                    <input type="text"
+                        class="form-control"
+                        th:field="*{matricula}"
+                        th:classappend="${#fields.hasErrors('matricula')} ? 'is-invalid'"
+                        placeholder="A-006">
+
+                    <div class="invalid-feedback" th:errors="*{matricula}"></div>
+                </div>
+
+                <!-- Grado -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="grado">Grado</label>
+                    <select class="form-select"
+                            th:field="*{grado}"
+                            th:classappend="${#fields.hasErrors('grado')} ? 'is-invalid'">
+
+                        <option value="0">Selecciona un grado</option>
+                        <option value="1">Primero</option>
+                        <option value="2">Segundo</option>
+                        <option value="3">Tercero</option>
+                        <option value="4">Cuarto</option>
+                        <option value="5">Quinto</option>
+                        <option value="6">Sexto</option>
+                    </select>
+
+                    <div class="invalid-feedback" th:errors="*{grado}"></div>
+                </div>
+
+                <!-- Grupo -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" for="grupo">Grupo</label>
+                    <select class="form-select"
+                            th:field="*{grupo}"
+                            th:classappend="${#fields.hasErrors('grupo')} ? 'is-invalid'">
+
+                        <option value="">Selecciona un grupo</option>
+                        <option value="A">Grupo A</option>
+                        <option value="B">Grupo B</option>
+                        <option value="C">Grupo C</option>
+                    </select>
+
+                    <div class="invalid-feedback" th:errors="*{grupo}"></div>
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-between">
+                <a th:href="@{/alumnos/}" class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    Registrar alumno
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
