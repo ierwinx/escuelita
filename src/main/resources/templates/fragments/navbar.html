@@ -1,8 +1,29 @@
 <nav th:fragment="navbar" class="navbar navbar-expand-lg bg-success">
     <div class="container">
-        <a class="navbar-brand text-light" th:text="${proyecto}" href="/">Es</a>
+        <a class="navbar-brand text-light"
+           th:text="${proyecto}"
+           th:href="@{/}">Es</a>
 
-        <a class="btn btn-light btn-sm ms-auto" th:href="@{/alumnos/agregar}">+ Agregar</a>
+        <div class="dropdown ms-auto">
+            <button class="btn btn-light btn-sm dropdown-toggle"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                Alumnos
+            </button>
 
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item" th:href="@{/alumnos/}">
+                        Todos
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" th:href="@{/alumnos/agregar}">
+                        Agregar
+                    </a>
+                </li>
+            </ul>
+        </div>
     </div>
 </nav>

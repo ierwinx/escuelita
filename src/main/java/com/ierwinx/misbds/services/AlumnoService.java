@@ -41,4 +41,8 @@ public class AlumnoService {
         return alumnoRepository.save(alumno2);
     }
 
+    public void eliminar(Long id) {
+        alumnoRepository.deleteById(id);
+    }
+
 }
