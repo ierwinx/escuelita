@@ -4,6 +4,8 @@
            th:text="${proyecto}"
            th:href="@{/}">Es</a>
 
+        <div sec:authorize="hasAnyRole('ADMIN', 'USUARIO')">
+
         <div class="dropdown ms-auto">
             <button class="btn btn-light btn-sm dropdown-toggle"
                     type="button"
@@ -25,5 +27,7 @@
                 </li>
             </ul>
         </div>
+        </div>
+
     </div>
 </nav>
