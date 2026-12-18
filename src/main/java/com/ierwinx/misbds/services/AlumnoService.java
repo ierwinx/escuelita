@@ -37,9 +37,17 @@ public class AlumnoService {
         return alumnoRepository.contarAlumnosporgrupo();
     }
 
-    public Alumno obtenerporID(Long id) {
-        return alumnoRepository.findById(id)
+    public AlumnoModel obtenerporID(Long id) {
+        Alumno alumnoEncontrado = alumnoRepository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("Alumno no encontrado: " + id));
+        return new AlumnoModel(
+            alumnoEncontrado.getNombre(),
+            alumnoEncontrado.getApellidos(),
+            alumnoEncontrado.getFechaNacimiento(),
+            alumnoEncontrado.getMatricula(),
+            alumnoEncontrado.getGrado(),
+            alumnoEncontrado.getGrupo()
+        );
     }
 
     public Alumno guardar(AlumnoModel alumno) {
@@ -48,7 +56,7 @@ public class AlumnoService {
     }
 
     public Alumno actualizar(AlumnoModel alumno, Long id) {
-        Alumno alumnoExistente = obtenerporID(id);
+        Alumno alumnoExistente = alumnoRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Alumno no encontrado: " + id));
         alumnoExistente.setNombre(alumno.nombre());
         alumnoExistente.setApellidos(alumno.apellidos());
         alumnoExistente.setFechaNacimiento(alumno.fechaNacimiento());

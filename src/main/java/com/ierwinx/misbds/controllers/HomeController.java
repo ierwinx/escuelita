@@ -10,7 +10,6 @@ public class HomeController {
     
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("proyecto", "Escuelita del pueblito");
         return "home";
     }
 

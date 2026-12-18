@@ -41,14 +41,12 @@ public class AlumnosController {
         model.addAttribute("alumnos", alumnos);
         model.addAttribute("paginaInicio", paginaInicio);
         model.addAttribute("paginaFin", paginaFin);
-        model.addAttribute("proyecto", "Escuelita del pueblito");
         return "alumnos";
     }
 
     @GetMapping("/agregar")
     public String crear(Model model) {
         model.addAttribute("alumno", AlumnoModel.vacio());
-        model.addAttribute("proyecto", "Escuelita del pueblito");
         model.addAttribute("modoEdicion", false);
         return "agregaalumno";
     }
@@ -60,7 +58,6 @@ public class AlumnosController {
         BindingResult result
     ) {
         if (result.hasErrors()) {
-            model.addAttribute("proyecto", "Escuelita del pueblito");
             model.addAttribute("modoEdicion", false);
             return "agregaalumno";
         }
@@ -76,19 +73,10 @@ public class AlumnosController {
 
     @GetMapping("/editar/{id}")
     public String editar(Model model, @PathVariable Long id) {
-        Alumno alumnoEncontrado = alumnoService.obtenerporID(id);
-        AlumnoModel alumno = new AlumnoModel(
-            alumnoEncontrado.getNombre(),
-            alumnoEncontrado.getApellidos(),
-            alumnoEncontrado.getFechaNacimiento(),
-            alumnoEncontrado.getMatricula(),
-            alumnoEncontrado.getGrado(),
-            alumnoEncontrado.getGrupo()
-        );
+        AlumnoModel alumno = alumnoService.obtenerporID(id);
         model.addAttribute("alumno", alumno);
         model.addAttribute("alumnoId", id);
         model.addAttribute("modoEdicion", true);
-        model.addAttribute("proyecto", "Escuelita del pueblito");
         return "agregaalumno";
     }
 
@@ -102,7 +90,6 @@ public class AlumnosController {
         if (result.hasErrors()) {
             model.addAttribute("alumnoId", id);
             model.addAttribute("modoEdicion", true);
-            model.addAttribute("proyecto", "Escuelita del pueblito");
             return "agregaalumno";
         }
         alumnoService.actualizar(alumno, id);
