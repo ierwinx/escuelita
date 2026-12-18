@@ -11,12 +11,12 @@
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <div class="d-flex justify-content-center mt-4">
-        <h3>Agregar Alumno</h3>
+        <h3 th:text="${modoEdicion} ? 'Editar Alumno' : 'Agregar Alumno'">Agregar Alumno</h3>
     </div>
 
     <div class="d-flex justify-content-center mt-4">
 
-        <form th:action="@{/alumnos/agregar}"
+        <form th:action="${modoEdicion} ? @{/alumnos/editar/{id}(id=${alumnoId})} : @{/alumnos/agregar}"
             th:object="${alumno}"
             method="post">
 
@@ -114,7 +114,7 @@
                 </a>
 
                 <button type="submit" class="btn btn-success">
-                    Registrar alumno
+                    <span th:text="${modoEdicion} ? 'Guardar cambios' : 'Registrar alumno'">Registrar alumno</span>
                 </button>
             </div>
 

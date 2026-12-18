@@ -10,7 +10,7 @@
         </a>
 
         <!-- Navegación -->
-        <div class="d-flex ms-auto gap-2">
+        <div class="d-flex ms-auto gap-2 align-items-center">
 
             <div sec:authorize="hasAnyRole('ADMIN', 'USUARIO')">
                 <div class="dropdown">
@@ -41,16 +41,17 @@
                 </div>
             </div>
 
-            <div class="vr text-white opacity-50 mx-1"></div>
+            <div class="d-flex align-items-center" sec:authorize="isAuthenticated()">
 
-            <div sec:authorize="isAuthenticated()">
-                <div class="dropdown">
+                <div class="vr text-white opacity-50 mx-1"></div>
 
-                    <button class="nav-link text-white dropdown-toggle px-3"
+                <div class="dropdown" style="width: 12rem;">
+
+                    <button class="nav-link text-white dropdown-toggle px-3 text-truncate w-100"
                             type="button"
                             data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                        Hola Pepe
+                            aria-expanded="false"
+                            id="nombreUsuario">
                     </button>
 
                     <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
@@ -69,4 +70,22 @@
 
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementoNombre = document.getElementById('nombreUsuario');
+            if (!elementoNombre) return;
+
+            fetch('/usuario/getName')
+                .then(respuesta => {
+                    if (!respuesta.ok) throw new Error('No se pudo obtener el nombre');
+                    return respuesta.text();
+                })
+                .then(nombre => {
+                    elementoNombre.textContent = "Hola " + nombre;
+                })
+                .catch(error => console.error(error));
+        });
+    </script>
+
 </nav>

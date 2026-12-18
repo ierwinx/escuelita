@@ -20,8 +20,7 @@ public class SeguridadConfig {
         http
             .authorizeHttpRequests(reglas -> reglas
                 .requestMatchers("/css/**", "/js/**", "/", "/login").permitAll()
-                .requestMatchers("/logout").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
-                .requestMatchers("/alumnos/").hasRole(Rol.USUARIO.name())
+                .requestMatchers("/logout", "/usuario/getName", "/alumnos/").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
                 .requestMatchers("/alumnos/agregar", "/alumnos/editar/**", "/alumnos/eliminar/**").hasRole(Rol.ADMIN.name())
                 .anyRequest().authenticated()
             )

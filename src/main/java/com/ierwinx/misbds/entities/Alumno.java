@@ -41,6 +41,16 @@ public class Alumno {
         this.grupo = grupo;
     }
 
+    public Alumno(Long id, String nombre, String apellidos, String fechaNacimiento, String matricula, int grado, String grupo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.fechaNacimiento = fechaNacimiento;
+        this.matricula = matricula;
+        this.grado = grado;
+        this.grupo = grupo;
+    }
+
     public Long getId() {
         return id;
     }

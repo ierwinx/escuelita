@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import jakarta.persistence.EntityNotFoundException;
 import com.ierwinx.misbds.entities.Alumno;
 import com.ierwinx.misbds.models.AlumnoModel;
 import com.ierwinx.misbds.repositories.AlumnoRepository;
@@ -36,9 +37,25 @@ public class AlumnoService {
         return alumnoRepository.contarAlumnosporgrupo();
     }
 
+    public Alumno obtenerporID(Long id) {
+        return alumnoRepository.findById(id)
+            .orElseThrow(() -> new EntityNotFoundException("Alumno no encontrado: " + id));
+    }
+
     public Alumno guardar(AlumnoModel alumno) {
         Alumno alumno2 = new Alumno(alumno.nombre(), alumno.apellidos(), alumno.fechaNacimiento(), alumno.matricula(), alumno.grado(), alumno.grupo());
         return alumnoRepository.save(alumno2);
+    }
+
+    public Alumno actualizar(AlumnoModel alumno, Long id) {
+        Alumno alumnoExistente = obtenerporID(id);
+        alumnoExistente.setNombre(alumno.nombre());
+        alumnoExistente.setApellidos(alumno.apellidos());
+        alumnoExistente.setFechaNacimiento(alumno.fechaNacimiento());
+        alumnoExistente.setMatricula(alumno.matricula());
+        alumnoExistente.setGrado(alumno.grado());
+        alumnoExistente.setGrupo(alumno.grupo());
+        return alumnoRepository.save(alumnoExistente);
     }
 
     public void eliminar(Long id) {

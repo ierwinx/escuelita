@@ -15,7 +15,7 @@ public record AlumnoModel(
     
     @NotBlank(message = "El nombre es obligatorio")
     @Size(min = 3, max = 20, message = "El nombre debe tener entre 3 y 20 caracteres")
-    @Pattern(regexp = "^[a-zA-Z]+$", message = "El nombre solo puede contener letras")
+    @Pattern(regexp = "^[a-zA-Z ]+$", message = "El nombre solo puede contener letras")
     String apellidos,
     
     @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}$", message = "Formato inválido. Ejemplo: 2015-09-09")
