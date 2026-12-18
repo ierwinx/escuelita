@@ -27,7 +27,9 @@
                         <th scope="col">Matricula</th>
                         <th scope="col">Grado</th>
                         <th scope="col">Grupo</th>
-                        <th scope="col">Eliminar</th>
+                        <div sec:authorize="hasRole('ADMIN')">
+                            <th scope="col">Eliminar</th>
+                        </div>
                     </tr>
                 </thead>
                 <tbody>
@@ -43,11 +45,13 @@
                         <td th:text="${alumno.matricula}">Matricula</td>
                         <td th:text="${alumno.grado}">Grado</td>
                         <td th:text="${alumno.grupo}">Grupo</td>
-                        <td>
-                            <a th:href="@{/alumnos/eliminar/{id}(id=${alumno.id})}" class="text-danger" title="Eliminar">
-                                <i class="bi bi-trash3"></i>
-                            </a>
-                        </td>
+                        <div sec:authorize="hasRole('ADMIN')">
+                            <td>
+                                <a th:href="@{/alumnos/eliminar/{id}(id=${alumno.id})}" class="text-danger" title="Eliminar">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </td>
+                        </div>
                     </tr>
                 </tbody>
             </table>

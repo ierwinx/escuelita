@@ -1,33 +1,72 @@
+```html
 <nav th:fragment="navbar" class="navbar navbar-expand-lg bg-success">
     <div class="container">
-        <a class="navbar-brand text-light"
+
+        <!-- Proyecto -->
+        <a class="navbar-brand text-white fw-semibold"
            th:text="${proyecto}"
-           th:href="@{/}">Es</a>
+           th:href="@{/}">
+            Mi Escuela
+        </a>
 
-        <div sec:authorize="hasAnyRole('ADMIN', 'USUARIO')">
+        <!-- Navegación -->
+        <div class="d-flex ms-auto gap-2">
 
-        <div class="dropdown ms-auto">
-            <button class="btn btn-light btn-sm dropdown-toggle"
-                    type="button"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false">
-                Alumnos
-            </button>
+            <div sec:authorize="hasAnyRole('ADMIN', 'USUARIO')">
+                <div class="dropdown">
 
-            <ul class="dropdown-menu dropdown-menu-end">
-                <li>
-                    <a class="dropdown-item" th:href="@{/alumnos/}">
-                        Todos
-                    </a>
-                </li>
-                <li>
-                    <a class="dropdown-item" th:href="@{/alumnos/agregar}">
-                        Agregar
-                    </a>
-                </li>
-            </ul>
+                    <button class="nav-link text-white dropdown-toggle px-3"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                        Alumnos
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li>
+                            <a class="dropdown-item py-2"
+                               th:href="@{/alumnos/}">
+                                Todos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item py-2"
+                               th:href="@{/alumnos/agregar}">
+                                Agregar
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="vr text-white opacity-50 mx-1"></div>
+
+            <div sec:authorize="isAuthenticated()">
+                <div class="dropdown">
+
+                    <button class="nav-link text-white dropdown-toggle px-3"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                        Hola Pepe
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <li>
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit"
+                                        class="dropdown-item py-2">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
         </div>
-        </div>
-
     </div>
 </nav>

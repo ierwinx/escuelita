@@ -63,13 +63,14 @@
                             <form method="post" th:action="@{/login}">
 
                                 <div class="mb-3">
-                                    <label class="form-label" for="usuario">
+                                    <label class="form-label" for="correo">
                                         Usuario
                                     </label>
 
-                                    <input id="usuario"
-                                        name="usuario"
-                                        type="text"
+                                    <input id="correo"
+                                        name="correo"
+                                        type="email"
+                                        required="required"
                                         class="form-control form-control-lg"
                                         placeholder="Introduce tu usuario">
                                 </div>
@@ -83,6 +84,7 @@
                                         <input id="password"
                                             name="password"
                                             type="password"
+                                            required="required"
                                             class="form-control form-control-lg"
                                             placeholder="Introduce tu contraseña">
 
@@ -96,7 +98,15 @@
 
                                         </button>
                                     </div>
+
+                                    <br>
+                                    <div th:if="${param.error}" class="alert alert-danger">
+                                        Correo o contraseña incorrectos.
+                                    </div>
+
                                 </div>
+
+                                
 
                                 <div class="d-grid">
                                     <button type="submit" class="btn btn-success btn-lg">

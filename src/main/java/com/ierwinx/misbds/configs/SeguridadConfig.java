@@ -22,16 +22,19 @@ public class SeguridadConfig {
                 .requestMatchers("/css/**", "/js/**", "/", "/login").permitAll()
                 .requestMatchers("/logout").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
                 .requestMatchers("/usuarios").hasRole(Rol.USUARIO.name())
-                .requestMatchers("/usuarios/agregar").hasRole(Rol.ADMIN.name())
-                .requestMatchers("/usuarios/eliminar").hasRole(Rol.ADMIN.name())
+                .requestMatchers("/usuarios/agregar", "/usuario/editar", "/usuarios/eliminar").hasRole(Rol.ADMIN.name())
                 .anyRequest().authenticated()
             )
             .formLogin(login -> login
-                .loginPage("/login")
+                .loginPage("/")
+                .loginProcessingUrl("/login")
                 .usernameParameter("correo")
-                .passwordParameter("contrasena")
+                .passwordParameter("password")
+                .defaultSuccessUrl("/alumnos/", true)
+                .failureUrl("/?error")
+                .permitAll()
             )
-            .logout(salida -> salida.logoutSuccessUrl("/login?salida"))
+            .logout(salida -> salida.logoutSuccessUrl("/logout"))
             .httpBasic(withDefaults());
         
         return http.build();
