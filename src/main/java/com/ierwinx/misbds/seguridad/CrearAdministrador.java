@@ -24,11 +24,14 @@ public class CrearAdministrador implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         String correo = "sharon@gmail.com";
-        if (usuarioRepository.findByCorreo(correo).isPresent()) {
+        String correo2 = "ierwinx@gmail.com";
+        if (usuarioRepository.findByCorreo(correo).isPresent() && usuarioRepository.findByCorreo(correo2).isPresent()) {
             return;
         }
-        Usuario admin = new Usuario(correo, "Sharon", codificador.encode("Qwerty02@"),  Rol.USUARIO);
+        Usuario usuario = new Usuario(correo, "Sharon", codificador.encode("Qwerty02@"),  Rol.USUARIO);
+        Usuario admin = new Usuario(correo2, "Erwin", codificador.encode("Qwerty01@"),  Rol.ADMIN);
         usuarioRepository.save(admin);
+        usuarioRepository.save(usuario);
     }
 
 }

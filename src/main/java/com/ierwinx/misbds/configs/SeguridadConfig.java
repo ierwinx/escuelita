@@ -21,8 +21,8 @@ public class SeguridadConfig {
             .authorizeHttpRequests(reglas -> reglas
                 .requestMatchers("/css/**", "/js/**", "/", "/login").permitAll()
                 .requestMatchers("/logout").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
-                .requestMatchers("/usuarios").hasRole(Rol.USUARIO.name())
-                .requestMatchers("/usuarios/agregar", "/usuario/editar", "/usuarios/eliminar").hasRole(Rol.ADMIN.name())
+                .requestMatchers("/alumnos/").hasRole(Rol.USUARIO.name())
+                .requestMatchers("/alumnos/agregar", "/alumnos/editar/**", "/alumnos/eliminar/**").hasRole(Rol.ADMIN.name())
                 .anyRequest().authenticated()
             )
             .formLogin(login -> login
