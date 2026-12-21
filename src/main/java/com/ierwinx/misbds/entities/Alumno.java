@@ -110,7 +110,7 @@ public class Alumno {
         return foto;
     }
 
-    public void serFoto(String foto) {
+    public void setFoto(String foto) {
         this.foto = foto;
     }
 

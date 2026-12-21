@@ -1,8 +1,14 @@
 package com.ierwinx.misbds.controllers;
 
+import java.util.Set;
+
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -77,7 +83,21 @@ public class AlumnosController {
         model.addAttribute("alumno", alumno);
         model.addAttribute("alumnoId", id);
         model.addAttribute("modoEdicion", true);
+        model.addAttribute("tieneFoto", alumnoService.obtenerFoto(id).isPresent());
         return "agregaalumno";
+    }
+
+    @GetMapping("/foto/{id}")
+    public ResponseEntity<Resource> foto(@PathVariable Long id) {
+
+        Set<MediaType> TIPOS_FOTO = Set.of(MediaType.IMAGE_JPEG, MediaType.IMAGE_PNG, MediaType.parseMediaType("image/webp"));
+        
+        Resource foto = alumnoService.obtenerFoto(id).orElse(null);
+        MediaType tipo = MediaTypeFactory.getMediaType(foto).orElse(null);
+        if (foto == null || tipo == null || !TIPOS_FOTO.contains(tipo)) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok().contentType(tipo).body(foto);
     }
 
     @PostMapping("/editar/{id}")
@@ -90,6 +110,7 @@ public class AlumnosController {
         if (result.hasErrors()) {
             model.addAttribute("alumnoId", id);
             model.addAttribute("modoEdicion", true);
+            model.addAttribute("tieneFoto", alumnoService.obtenerFoto(id).isPresent());
             return "agregaalumno";
         }
         alumnoService.actualizar(alumno, id);
