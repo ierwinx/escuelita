@@ -28,7 +28,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-
 @Controller
 @RequestMapping("/alumnos")
 public class AlumnosController {
@@ -121,7 +120,7 @@ public class AlumnosController {
         return "redirect:/alumnos/";
     }
     
-    @GetMapping("/exportar")
+    @GetMapping("/exportar/csv")
     public ResponseEntity<byte[]> exportar() {
         String csv = downloadFilesService.csv();
 
@@ -133,6 +132,26 @@ public class AlumnosController {
                 .contentLength(contenido.length)
                 .body(contenido);
     }
-    
+
+    @GetMapping("/exportar/pdf")
+    public ResponseEntity<byte[]> exportarpdf() {
+        byte[] pdf = downloadFilesService.generarPdf();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=alumnos.pdf")
+                .contentType(MediaType.parseMediaType("text/csv; charset=UTF-8"))
+                .contentLength(pdf.length)
+                .body(pdf);
+    }
+    @GetMapping("/ver/pdf")
+    public ResponseEntity<byte[]> verPdfArchivo() {
+        byte[] pdf = downloadFilesService.generarPdf();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=alumnos.pdf")   // inline = mostrar, attachment = descargar
+                .contentType(MediaType.APPLICATION_PDF)
+                .contentLength(pdf.length)
+                .body(pdf);
+    }
 
 }

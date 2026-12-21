@@ -21,7 +21,7 @@ public class SeguridadConfig {
             .authorizeHttpRequests(reglas -> reglas
                 .requestMatchers("/css/**", "/js/**", "/", "/login").permitAll()
                 .requestMatchers("/logout", "/usuario/getName", "/alumnos/").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
-                .requestMatchers("/alumnos/agregar", "/alumnos/editar/**", "/alumnos/eliminar/**", "/alumnos/exportar").hasRole(Rol.ADMIN.name())
+                .requestMatchers("/alumnos/agregar", "/alumnos/editar/**", "/alumnos/eliminar/**", "/alumnos/exportar/**", "/alumnos/ver/**").hasRole(Rol.ADMIN.name())
                 .anyRequest().authenticated()
             )
             .formLogin(login -> login
@@ -34,6 +34,7 @@ public class SeguridadConfig {
                 .permitAll()
             )
             .logout(salida -> salida.logoutSuccessUrl("/logout"))
+            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))   // permite iframes de este mismo sitio
             .httpBasic(withDefaults());
         
         return http.build();

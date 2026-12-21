@@ -1,5 +1,12 @@
 package com.ierwinx.misbds.services;
 
+import java.io.ByteArrayOutputStream;
+
+import org.openpdf.text.PageSize;
+import org.openpdf.text.Paragraph;
+import org.openpdf.text.pdf.PdfWriter;
+import org.openpdf.text.Document;
+
 import org.springframework.stereotype.Service;
 
 import com.ierwinx.misbds.entities.Alumno;
@@ -38,6 +45,16 @@ public class DownloadFilesService {
             return "\"" + valor.replace("\"", "\"\"") + "\"";
         }
         return valor;
+    }
+
+    public byte[] generarPdf() {
+        ByteArrayOutputStream salida = new ByteArrayOutputStream();   // a dónde se escribe
+        Document documento = new Document(PageSize.LETTER, 50, 50, 50, 60);   // tamaño y márgenes
+        PdfWriter.getInstance(documento, salida);   // el documento se escribirá en "salida" como PDF
+        documento.open();
+        documento.add(new Paragraph("Hola"));   // contenido
+        documento.close();   // termina el PDF
+        return salida.toByteArray();
     }
 
 }

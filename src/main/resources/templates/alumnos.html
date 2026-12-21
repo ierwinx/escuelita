@@ -60,13 +60,25 @@
 
         <br>
 
-        <div sec:authorize="hasRole('ADMIN')" class="d-flex justify-content-center mt-4">
-            <a th:href="@{/alumnos/exportar}" class="btn btn-outline-primary btn-sm">
+        <div sec:authorize="hasRole('ADMIN')" class="d-flex justify-content-center gap-2 mt-4">
+
+            <a th:href="@{/alumnos/exportar/csv}"
+            class="btn btn-outline-primary btn-sm">
                 Descargar CSV
                 <i class="bi bi-download"></i>
             </a>
-        </div>
 
+            <a th:href="@{/alumnos/exportar/pdf}" class="btn btn-outline-primary btn-sm">
+                Descargar PDF
+                <i class="bi bi-download"></i>
+            </a>
+
+            <a th:href="@{/alumnos/ver/pdf}" target="_blank" class="btn btn-outline-primary btn-sm">
+                Ver PDF
+                <i class="bi bi-eye"></i>
+            </a>
+
+        </div>
         
         <nav class="d-flex justify-content-center mt-4" aria-label="Paginación" th:if="${alumnos.totalPages > 1}">
 
