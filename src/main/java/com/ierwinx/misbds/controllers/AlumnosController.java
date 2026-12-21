@@ -1,11 +1,13 @@
 package com.ierwinx.misbds.controllers;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Set;
 
 import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.ierwinx.misbds.entities.Alumno;
 import com.ierwinx.misbds.models.AlumnoModel;
 import com.ierwinx.misbds.services.AlumnoService;
+import com.ierwinx.misbds.services.DownloadFilesService;
 
 import jakarta.validation.Valid;
 
@@ -26,15 +29,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 
-
 @Controller
 @RequestMapping("/alumnos")
 public class AlumnosController {
 
     private final AlumnoService alumnoService;
+    private final DownloadFilesService downloadFilesService;
 
-    public AlumnosController(AlumnoService alumnoService) {
+    public AlumnosController(AlumnoService alumnoService, DownloadFilesService downloadFilesService) {
         this.alumnoService = alumnoService;
+        this.downloadFilesService = downloadFilesService;
     }
     
     @GetMapping("/")
@@ -91,7 +95,7 @@ public class AlumnosController {
     public ResponseEntity<Resource> foto(@PathVariable Long id) {
 
         Set<MediaType> TIPOS_FOTO = Set.of(MediaType.IMAGE_JPEG, MediaType.IMAGE_PNG, MediaType.parseMediaType("image/webp"));
-        
+
         Resource foto = alumnoService.obtenerFoto(id).orElse(null);
         MediaType tipo = MediaTypeFactory.getMediaType(foto).orElse(null);
         if (foto == null || tipo == null || !TIPOS_FOTO.contains(tipo)) {
@@ -115,6 +119,19 @@ public class AlumnosController {
         }
         alumnoService.actualizar(alumno, id);
         return "redirect:/alumnos/";
+    }
+    
+    @GetMapping("/exportar")
+    public ResponseEntity<byte[]> exportar() {
+        String csv = downloadFilesService.csv();
+
+        byte[] contenido = ("\uFEFF" + csv).getBytes(StandardCharsets.UTF_8);
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=alumnos.csv")
+                .contentType(MediaType.parseMediaType("text/csv; charset=UTF-8"))
+                .contentLength(contenido.length)
+                .body(contenido);
     }
     
 

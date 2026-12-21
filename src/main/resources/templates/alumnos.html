@@ -60,6 +60,13 @@
 
         <br>
 
+        <div sec:authorize="hasRole('ADMIN')" class="d-flex justify-content-center mt-4">
+            <a th:href="@{/alumnos/exportar}" class="btn btn-outline-primary btn-sm">
+                Descargar CSV
+                <i class="bi bi-download"></i>
+            </a>
+        </div>
+
         
         <nav class="d-flex justify-content-center mt-4" aria-label="Paginación" th:if="${alumnos.totalPages > 1}">
 
