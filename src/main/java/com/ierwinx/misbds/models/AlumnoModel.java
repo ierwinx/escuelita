@@ -1,5 +1,7 @@
 package com.ierwinx.misbds.models;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -29,12 +31,14 @@ public record AlumnoModel(
     int grado,
     
     @Pattern(regexp = "^[ABC]$", message = "Solo se permite A, B o C")
-    String grupo
+    String grupo,
+
+    MultipartFile foto
 
 ) {
 
     public static AlumnoModel vacio() {
-        return new AlumnoModel("", "", "", "", 0, "");
+        return new AlumnoModel("", "", "", "", 0, "", null);
     }
 
 }

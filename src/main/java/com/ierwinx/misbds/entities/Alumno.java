@@ -29,19 +29,21 @@ public class Alumno {
     
     private String grupo;
 
+    private String foto;
 
     protected Alumno() {}
 
-    public Alumno(String nombre, String apellidos, String fechaNacimiento, String matricula, int grado, String grupo) {
+    public Alumno(String nombre, String apellidos, String fechaNacimiento, String matricula, int grado, String grupo, String foto) {
         this.nombre = nombre;
         this.apellidos = apellidos;
         this.fechaNacimiento = fechaNacimiento;
         this.matricula = matricula;
         this.grado = grado;
         this.grupo = grupo;
+        this.foto = foto;
     }
 
-    public Alumno(Long id, String nombre, String apellidos, String fechaNacimiento, String matricula, int grado, String grupo) {
+    public Alumno(Long id, String nombre, String apellidos, String fechaNacimiento, String matricula, int grado, String grupo, String foto) {
         this.id = id;
         this.nombre = nombre;
         this.apellidos = apellidos;
@@ -49,6 +51,7 @@ public class Alumno {
         this.matricula = matricula;
         this.grado = grado;
         this.grupo = grupo;
+        this.foto = foto;
     }
 
     public Long getId() {
@@ -101,6 +104,14 @@ public class Alumno {
 
     public void setGrupo(String grupo) {
         this.grupo = grupo;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void serFoto(String foto) {
+        this.foto = foto;
     }
 
 }

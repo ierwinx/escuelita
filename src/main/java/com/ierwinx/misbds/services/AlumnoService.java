@@ -1,10 +1,17 @@
 package com.ierwinx.misbds.services;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
+import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.persistence.EntityNotFoundException;
 import com.ierwinx.misbds.entities.Alumno;
@@ -15,6 +22,9 @@ import com.ierwinx.misbds.repositories.AlumnoRepository;
 public class AlumnoService {
     
     private final AlumnoRepository alumnoRepository;
+
+    @Value("${alumnos.fotos}")
+    private String directorio;
 
     public AlumnoService(AlumnoRepository alumnoRepository) {
         this.alumnoRepository = alumnoRepository;
@@ -37,6 +47,35 @@ public class AlumnoService {
         return alumnoRepository.contarAlumnosporgrupo();
     }
 
+    private String guardar(MultipartFile foto) throws IOException {
+
+        if (foto == null || foto.isEmpty()) {
+            return null;
+        }
+
+        Path carpeta = Path.of(directorio).toAbsolutePath().normalize();
+
+        Files.createDirectories(carpeta);
+
+        String extension = "";
+
+        String nombreOriginal = foto.getOriginalFilename();
+
+        if (nombreOriginal != null && nombreOriginal.contains(".")) {
+            extension = nombreOriginal.substring(
+                nombreOriginal.lastIndexOf(".")
+            );
+        }
+
+        String nombreArchivo = UUID.randomUUID() + extension;
+
+        Path destino = carpeta.resolve(nombreArchivo).normalize();
+
+        foto.transferTo(destino);
+
+        return directorio + "/" + nombreArchivo;
+    }
+
     public AlumnoModel obtenerporID(Long id) {
         Alumno alumnoEncontrado = alumnoRepository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("Alumno no encontrado: " + id));
@@ -46,12 +85,21 @@ public class AlumnoService {
             alumnoEncontrado.getFechaNacimiento(),
             alumnoEncontrado.getMatricula(),
             alumnoEncontrado.getGrado(),
-            alumnoEncontrado.getGrupo()
+            alumnoEncontrado.getGrupo(),
+            null
         );
     }
 
     public Alumno guardar(AlumnoModel alumno) {
-        Alumno alumno2 = new Alumno(alumno.nombre(), alumno.apellidos(), alumno.fechaNacimiento(), alumno.matricula(), alumno.grado(), alumno.grupo());
+        String path = "";
+
+            try {
+                path = guardar(alumno.foto());
+            } catch (IOException e) {
+                IO.println("Error al guardar " + e.getMessage());
+            }
+
+        Alumno alumno2 = new Alumno(alumno.nombre(), alumno.apellidos(), alumno.fechaNacimiento(), alumno.matricula(), alumno.grado(), alumno.grupo(), path);
         return alumnoRepository.save(alumno2);
     }
 

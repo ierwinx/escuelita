@@ -23,7 +23,6 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     private Rol rol;
 
-
     protected Usuario() {}
 
     public Usuario(String correo, String nombre, String contrasena, Rol rol) {
