@@ -147,4 +147,8 @@ public class AlumnoService {
         alumnoRepository.deleteById(id);
     }
 
+    public List<Alumno> cumpleanosHoy() {
+        return alumnoRepository.buscarCumpleanerosDeHoy();
+    }
+
 }

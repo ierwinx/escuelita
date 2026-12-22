@@ -16,4 +16,12 @@ public interface AlumnoRepository extends JpaRepository<Alumno, Long> {
     @Query(value = "SELECT count(*) FROM alumnos where grupo = 'B'", nativeQuery = true)
     int contarAlumnosporgrupo();
 
+    @Query(value = """
+        SELECT *
+        FROM alumnos
+        WHERE TO_CHAR(TO_DATE(fecha_nacimiento, 'YYYY-MM-DD'), 'MM-DD')
+              = TO_CHAR(CURRENT_DATE, 'MM-DD')
+        """, nativeQuery = true)
+    List<Alumno> buscarCumpleanerosDeHoy();
+
 }
