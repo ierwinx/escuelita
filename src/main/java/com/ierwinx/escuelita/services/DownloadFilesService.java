@@ -1,4 +1,4 @@
-package com.ierwinx.misbds.services;
+package com.ierwinx.escuelita.services;
 
 import java.io.ByteArrayOutputStream;
 
@@ -9,8 +9,8 @@ import org.openpdf.text.Document;
 
 import org.springframework.stereotype.Service;
 
-import com.ierwinx.misbds.entities.Alumno;
-import com.ierwinx.misbds.repositories.AlumnoRepository;
+import com.ierwinx.escuelita.entities.Alumno;
+import com.ierwinx.escuelita.repositories.AlumnoRepository;
 
 @Service
 public class DownloadFilesService {

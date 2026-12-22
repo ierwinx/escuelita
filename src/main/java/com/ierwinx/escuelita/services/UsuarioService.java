@@ -1,8 +1,8 @@
-package com.ierwinx.misbds.services;
+package com.ierwinx.escuelita.services;
 
 import org.springframework.stereotype.Service;
 
-import com.ierwinx.misbds.repositories.UsuarioRepository;
+import com.ierwinx.escuelita.repositories.UsuarioRepository;
 
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;

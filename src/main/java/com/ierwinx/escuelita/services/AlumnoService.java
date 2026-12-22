@@ -1,4 +1,4 @@
-package com.ierwinx.misbds.services;
+package com.ierwinx.escuelita.services;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -20,9 +20,9 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.persistence.EntityNotFoundException;
-import com.ierwinx.misbds.entities.Alumno;
-import com.ierwinx.misbds.models.AlumnoModel;
-import com.ierwinx.misbds.repositories.AlumnoRepository;
+import com.ierwinx.escuelita.entities.Alumno;
+import com.ierwinx.escuelita.models.AlumnoModel;
+import com.ierwinx.escuelita.repositories.AlumnoRepository;
 
 @Service
 public class AlumnoService {

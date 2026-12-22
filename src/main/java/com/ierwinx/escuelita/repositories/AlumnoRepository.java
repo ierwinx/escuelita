@@ -1,11 +1,11 @@
-package com.ierwinx.misbds.repositories;
+package com.ierwinx.escuelita.repositories;
 
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import com.ierwinx.misbds.entities.Alumno;
+import com.ierwinx.escuelita.entities.Alumno;
 
 public interface AlumnoRepository extends JpaRepository<Alumno, Long> {
 

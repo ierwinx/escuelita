@@ -1,13 +1,13 @@
-package com.ierwinx.misbds;
+package com.ierwinx.escuelita;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MisbdsApplication {
+public class EscuelitaApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(MisbdsApplication.class, args);
+		SpringApplication.run(EscuelitaApplication.class, args);
 	}
 
 }

@@ -1,4 +1,4 @@
-package com.ierwinx.misbds.controllers;
+package com.ierwinx.escuelita.controllers;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
@@ -16,10 +16,10 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.ierwinx.misbds.entities.Alumno;
-import com.ierwinx.misbds.models.AlumnoModel;
-import com.ierwinx.misbds.services.AlumnoService;
-import com.ierwinx.misbds.services.DownloadFilesService;
+import com.ierwinx.escuelita.entities.Alumno;
+import com.ierwinx.escuelita.models.AlumnoModel;
+import com.ierwinx.escuelita.services.AlumnoService;
+import com.ierwinx.escuelita.services.DownloadFilesService;
 
 import jakarta.validation.Valid;
 

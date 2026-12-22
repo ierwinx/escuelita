@@ -1,11 +1,11 @@
-package com.ierwinx.misbds.controllers;
+package com.ierwinx.escuelita.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.ierwinx.misbds.services.CorreoService;
+import com.ierwinx.escuelita.services.CorreoService;
 
 import jakarta.mail.MessagingException;
 

@@ -1,4 +1,4 @@
-package com.ierwinx.misbds.entities;
+package com.ierwinx.escuelita.entities;
 
 
 import jakarta.persistence.Column;

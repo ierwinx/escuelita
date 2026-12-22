@@ -1,11 +1,11 @@
-package com.ierwinx.misbds.seguridad;
+package com.ierwinx.escuelita.seguridad;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import com.ierwinx.misbds.entities.Rol;
-import com.ierwinx.misbds.entities.Usuario;
-import com.ierwinx.misbds.repositories.UsuarioRepository;
+import com.ierwinx.escuelita.entities.Rol;
+import com.ierwinx.escuelita.entities.Usuario;
+import com.ierwinx.escuelita.repositories.UsuarioRepository;
 
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;

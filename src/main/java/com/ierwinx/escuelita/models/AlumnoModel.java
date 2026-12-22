@@ -1,4 +1,4 @@
-package com.ierwinx.misbds.models;
+package com.ierwinx.escuelita.models;
 
 import org.springframework.web.multipart.MultipartFile;
 

@@ -1,10 +1,10 @@
-package com.ierwinx.misbds;
+package com.ierwinx.escuelita;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class MisbdsApplicationTests {
+class EscuelitaApplicationTests {
 
 	@Test
 	void contextLoads() {

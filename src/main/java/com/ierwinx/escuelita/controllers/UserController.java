@@ -1,9 +1,9 @@
-package com.ierwinx.misbds.controllers;
+package com.ierwinx.escuelita.controllers;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ierwinx.misbds.repositories.UsuarioRepository;
+import com.ierwinx.escuelita.repositories.UsuarioRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 
 

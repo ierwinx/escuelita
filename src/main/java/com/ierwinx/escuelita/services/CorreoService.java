@@ -1,4 +1,4 @@
-package com.ierwinx.misbds.services;
+package com.ierwinx.escuelita.services;
 
 import org.springframework.mail.MailSendException;
 import org.springframework.mail.javamail.JavaMailSender;
