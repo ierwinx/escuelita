@@ -1,7 +1,5 @@
 package com.ierwinx.escuelita.configs;
 
-import static org.springframework.security.config.Customizer.withDefaults;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -20,8 +18,8 @@ public class SeguridadConfig {
         http
             .authorizeHttpRequests(reglas -> reglas
                 .requestMatchers("/css/**", "/js/**", "/", "/login").permitAll()
-                .requestMatchers("/logout", "/usuario/getName", "/alumnos/").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
-                .requestMatchers("/alumnos/agregar", "/alumnos/editar/**", "/alumnos/eliminar/**", "/alumnos/exportar/**", "/alumnos/ver/**").hasRole(Rol.ADMIN.name())
+                .requestMatchers("/logout", "/usuario/getName", "/alumnos/", "/alumnos/foto/**").hasAnyRole(Rol.ADMIN.name(), Rol.USUARIO.name())
+                .requestMatchers("/alumnos/agregar", "/alumnos/editar/**", "/alumnos/eliminar/**", "/alumnos/exportar/**", "/alumnos/ver/**", "/email/felicitar").hasRole(Rol.ADMIN.name())
                 .anyRequest().authenticated()
             )
             .formLogin(login -> login
@@ -34,8 +32,7 @@ public class SeguridadConfig {
                 .permitAll()
             )
             .logout(salida -> salida.logoutSuccessUrl("/logout"))
-            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))   // permite iframes de este mismo sitio
-            .httpBasic(withDefaults());
+            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));   // permite iframes de este mismo sitio
         
         return http.build();
     }
